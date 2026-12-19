@@ -1,50 +1,47 @@
 # Hardware Info
 
-A desktop utility for viewing PC hardware and system information. The Windows edition uses WPF and .NET Framework and collects data through Windows APIs, WMI and the registry. A separate, smaller Linux edition is also included.
+Hardware Info is a desktop utility for viewing hardware and system information. This repository contains the Windows WPF application and the Linux Electron application supplied in Hardware Info 2.2.0.
 
-## Features
+## Linux
 
-- Inspect the CPU, GPU, memory, disks, motherboard, firmware, network adapters, displays, audio devices and Windows version.
-- View live utilization, processes, startup apps, health and gaming settings, and run a quick benchmark.
-- Search the collected information, use the mini HUD, and copy or export reports as TXT, HTML, JSON or a PNG spec card.
-- Switch between English and Georgian and customize the window appearance.
-- Use Privacy Mode to mask selected identifiers; it is enabled by default on a fresh installation. Review reports and screenshots before sharing them, since other displayed information may still identify your system.
+The Linux edition provides a hardware overview, live telemetry, a quick benchmark, search, English and Georgian interface text, privacy controls, and TXT, HTML, JSON and PNG export. Hardware visibility depends on the system, permissions and installed drivers; some information may be unavailable. Within the snap, the operating-system name may identify the snap's Ubuntu Core base rather than the host distribution.
 
-## Requirements
+The Linux application files in `linux/` were extracted from the supplied 2.2.0 AppImage. The Snapcraft recipe packages that **prebuilt AppImage**, not a build produced from these source files. The packaged AppImage's desktop entry uses Electron's `--no-sandbox` option; the snap itself uses strict confinement.
 
-- 64-bit Windows 11 with .NET Framework 4.x.
-- Windows PowerShell to build from source. `build.ps1` uses the .NET Framework compiler installed under `C:\Windows\Microsoft.NET\Framework64\v4.0.30319`.
-- The Windows SDK packaging tools are additionally needed to build MSIX packages.
+### Install the snap
 
-Hardware and sensor details depend on device drivers and Windows permissions; unavailable values may be shown as unknown or omitted.
+```sh
+sudo snap install hardware-info-grouvya --edge
+```
 
-## Build and run
+The edge channel is a development release. Some hardware information requires interfaces that are not automatically connected. On systems where access is appropriate, inspect `snap connections hardware-info-grouvya` and connect the needed interfaces explicitly, for example:
 
-From the project directory in PowerShell:
+```sh
+sudo snap connect hardware-info-grouvya:hardware-observe
+sudo snap connect hardware-info-grouvya:system-observe
+```
+
+The normally auto-connected `network` interface is needed for system information collection; disconnecting it can leave the overview empty.
+
+### Build the snap
+
+Install Snapcraft and a supported build backend, then run `snapcraft pack` from the repository root. The recipe downloads the [2.2.0 AppImage](https://github.com/Grouvya/HardwareInfoApp/releases/tag/v2.2.0), verifies its SHA-256 digest and extracts its embedded filesystem; no FUSE mount is required. Install a locally built development snap with `sudo snap install --dangerous <snap-file>`.
+
+The Linux source manifest declares MIT licensing; the bundled Electron runtime has its own included license notices. The source manifest does not specify a build-time Electron version, so the snap recipe deliberately uses the supplied binary instead of claiming a reproducible source build.
+
+## Windows
+
+The Windows edition uses WPF and .NET Framework with Windows APIs, WMI and the registry. It requires 64-bit Windows 11 and .NET Framework 4.x.
+
+Build from Windows PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 .\HardwareInfo.exe
 ```
 
-The build script replaces `HardwareInfo.exe` in the project directory. To build an MSIX package, see `build-msix.ps1` or `build-store-msix.ps1` and the existing [Store submission guide](store/SUBMISSION_GUIDE.md). Store packages require the appropriate Partner Center identity.
+The script replaces `HardwareInfo.exe` in the project directory. Building MSIX packages additionally requires Windows SDK packaging tools; see `build-msix.ps1`, `build-store-msix.ps1` and the [Store submission guide](store/SUBMISSION_GUIDE.md).
 
-## Using the app
+## Privacy
 
-Use the sidebar to select a category. Refresh with **F5**, search with **Ctrl+F**, export with **Ctrl+E**, open the mini HUD with **Ctrl+M**, toggle privacy with **Ctrl+P**, and switch language with **Ctrl+L**. The system tray also provides shortcuts.
-
-Settings are stored locally at `%LocalAppData%\Grouvya\HardwareInfo\settings.ini`. Privacy Mode is a persisted preference, so it remains off if you turn it off. Reports and PNG cards are saved only when you choose an export destination. The optional ping test sends ICMP requests to public DNS servers; the support link opens an external website. See the [privacy policy](store/PRIVACY_POLICY.md) for details.
-
-## Linux edition
-
-The Linux edition displays a basic system, CPU, memory, root filesystem, graphics and network overview. It can copy or export TXT and JSON reports. It does **not** yet have feature parity with the Windows edition: live telemetry, detailed hardware information, benchmarks, localization, and the mini HUD are not included. GPU identifiers are shown as numeric vendor and device IDs when available.
-
-Run it on a Linux desktop with Python 3 and Tkinter installed:
-
-```sh
-python3 linux/hardware_info.py
-```
-
-Tests use the standard library: `python3 -m unittest discover -s linux`.
-
-The experimental Snapcraft recipe is in `snap/snapcraft.yaml`. With Snapcraft installed on a supported Linux build host, build with `snapcraft pack`; a local development-grade snap can be installed with `sudo snap install --dangerous <snap-file>`. The `hardware-observe` and `system-observe` interfaces may need manual connection; confinement and permissions can limit which hardware details are available. The Windows application cannot itself run as a Linux snap.
+Privacy Mode masks selected identifiers and is enabled by default on a fresh installation. Its state is saved as a preference, so it remains off if you disable it. Review reports and screenshots before sharing them; other system information may still be identifying. The optional ping test contacts public DNS servers, and the support link opens an external website. The existing [privacy policy](store/PRIVACY_POLICY.md) describes the Windows edition.

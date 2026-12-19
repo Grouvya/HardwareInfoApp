@@ -1,8 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Hardware Info
-Comment=View a Linux hardware and system overview
+Comment=Hardware and system information for Linux
 Exec=hardware-info-grouvya
 Icon=${SNAP}/meta/gui/icon.png
 Terminal=false
-Categories=System;Monitor;
+Categories=System;Utility;
+StartupWMClass=Hardware Info

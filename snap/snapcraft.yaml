@@ -1,42 +1,87 @@
 name: hardware-info-grouvya
 base: core24
-version: '0.1.0'
-summary: Linux hardware and system overview
+version: '2.2.0'
+summary: Hardware and system information for Linux
 description: |
-  Hardware Info displays a basic Linux hardware and system overview.
-  Refresh the information, copy it, or save a text or JSON report.
-  The Linux edition is independent of the Windows WPF application and
-  currently offers a smaller set of features.
+  Hardware Info is a Linux desktop application for inspecting hardware and
+  system information. This snap packages the supplied Hardware Info 2.2.0
+  AppImage.
 grade: devel
 confinement: strict
+platforms:
+  amd64:
+    build-on: [amd64]
+    build-for: [amd64]
 
 apps:
   hardware-info-grouvya:
-    command: usr/bin/hardware-info
-    desktop: usr/share/applications/hardware-info.desktop
-    plugs: [desktop, desktop-legacy, x11, home, hardware-observe, system-observe]
+    command: bin/hardware-info
+    desktop: share/applications/hardware-info.desktop
+    plugs:
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - opengl
+      - home
+      - network
+      - hardware-observe
+      - system-observe
+      - mount-observe
+      - network-observe
     environment:
-      PYTHONPATH: $SNAP/usr/lib/python3.12:$SNAP/usr/lib/python3.12/lib-dynload
-      TCL_LIBRARY: $SNAP/usr/share/tcltk/tcl8.6
-      TK_LIBRARY: $SNAP/usr/share/tcltk/tk8.6
-      FONTCONFIG_PATH: $SNAP/etc/fonts
-      FONTCONFIG_FILE: $SNAP/etc/fonts/fonts.conf
+      GSETTINGS_SCHEMA_DIR: $SNAP/usr/share/glib-2.0/schemas
 
 parts:
   hardware-info:
-    plugin: dump
-    source: linux
-    organize:
-      hardware-info: usr/bin/hardware-info
-      hardware_info.py: usr/share/hardware-info/hardware_info.py
-      hardware-info.desktop: usr/share/applications/hardware-info.desktop
-    override-build: |
+    plugin: nil
+    source: .
+    build-packages:
+      - curl
+      - squashfs-tools
+      - libglib2.0-bin
+    override-pull: |
       craftctl default
-      sed -i 's/\r$//' "$CRAFT_PART_INSTALL/hardware-info"
-      chmod +x "$CRAFT_PART_INSTALL/hardware-info"
-    prime:
-      - -test_hardware_info.py
+      curl --fail --location --retry 3 --output hardware_info.appimage https://github.com/Grouvya/HardwareInfoApp/releases/download/v2.2.0/hardware_info.appimage
+      echo '101064b1343ba8875ae64f01a2abc0e054b87adab61257c531a453c589342d72  hardware_info.appimage' | sha256sum -c -
+    override-build: |
+      mkdir -p "$CRAFT_PART_INSTALL/opt"
+      unsquashfs -no-progress -offset 188392 -d "$CRAFT_PART_INSTALL/opt/hardware-info" hardware_info.appimage
+      install -Dm755 snap/local/launcher.sh "$CRAFT_PART_INSTALL/bin/hardware-info"
+      sed -i 's/\r$//' "$CRAFT_PART_INSTALL/bin/hardware-info"
+      install -Dm644 snap/local/hardware-info.desktop "$CRAFT_PART_INSTALL/share/applications/hardware-info.desktop"
+    override-prime: |
+      craftctl default
+      glib-compile-schemas "$CRAFT_PRIME/usr/share/glib-2.0/schemas"
     stage-packages:
-      - python3
-      - python3-tk
-      - fonts-dejavu-core
+      - libnss3
+      - libnspr4
+      - libatk1.0-0t64
+      - libatk-bridge2.0-0t64
+      - libxss1
+      - libgtk-3-0t64
+      - libasound2t64
+      - libgbm1
+      - libx11-xcb1
+      - libdrm2
+      - libxcomposite1
+      - libxdamage1
+      - libxfixes3
+      - libxrandr2
+      - libxshmfence1
+      - libxkbcommon0
+      - libxcb-dri3-0
+      - libnotify4
+      - libcups2t64
+      - libsecret-1-0
+      - libgl1
+      - libegl1
+      - gsettings-desktop-schemas
+      - libdbusmenu-glib4
+      - libgtk2.0-0t64
+      - libdbus-glib-1-2
+      - pciutils
+      - usbutils
+      - x11-xserver-utils
+      - pulseaudio-utils
+      - iputils-ping

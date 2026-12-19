@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Info — PC Specs (Linux)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="style-aero">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../../assets/icon.png" alt="Hardware Info" class="brand-icon" />
+        <div>
+          <div class="brand-title">Hardware Info</div>
+          <div id="machine-status" class="brand-sub">Privacy Mode Active</div>
+        </div>
+      </div>
+
+      <nav id="nav-list" class="nav-list"></nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <div class="slider-row">
+            <span id="lbl-opacity">Glass Opacity</span>
+            <strong id="val-opacity">62%</strong>
+          </div>
+          <input id="opacity-slider" type="range" min="45" max="100" value="62" />
+          <div id="lbl-accent" class="accent-label">Accent Color</div>
+          <div id="accent-dots" class="accent-dots"></div>
+        </div>
+
+        <div class="mini-card footer-card">
+          <div id="status-text" class="status-text">Scanning hardware...</div>
+          <div class="divider"></div>
+          <div id="created-by" class="created-by">created with &lt;3 by Grouvya!</div>
+          <div class="support-row">
+            <span id="support-label">Support: </span>
+            <a id="donate-link" href="#" title="https://www.revolut.me/grouvya">Revolut.Me</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-row">
+          <div>
+            <h1 id="section-title">System Overview</h1>
+            <div id="section-subtitle" class="subtitle">At-a-glance snapshot of your Linux hardware</div>
+          </div>
+          <div class="actions">
+            <button id="btn-lang" class="btn">ქარ</button>
+            <button id="btn-glass" class="btn">Aero (Win7)</button>
+            <button id="btn-privacy" class="btn">Privacy: On</button>
+            <button id="btn-export" class="btn">Export</button>
+            <button id="btn-copy" class="btn">Copy Report</button>
+            <button id="btn-refresh" class="btn btn-primary">Refresh</button>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <span class="search-ico">⌕</span>
+          <input id="search-input" type="text" placeholder="Search specs (CPU, BIOS, VRAM...)" autocomplete="off" />
+        </div>
+      </header>
+
+      <section id="content-host" class="content-host"></section>
+    </main>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

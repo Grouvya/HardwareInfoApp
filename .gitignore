@@ -10,6 +10,7 @@
 *.pfx
 *.p12
 *.snap
+*.appimage
 *.pyc
 
 # Local build tools and packaging staging directories

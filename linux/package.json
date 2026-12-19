@@ -1,0 +1,10 @@
+{
+  "name": "hardware-info-linux",
+  "productName": "Hardware Info — PC Specs",
+  "version": "2.2.0",
+  "description": "Fast, lightweight, privacy-first hardware and system specs utility for Linux — created with <3 by Grouvya!",
+  "author": "Grouvya!",
+  "homepage": "https://github.com/grouvya/hardware-info",
+  "license": "MIT",
+  "main": "src/main.js"
+}
