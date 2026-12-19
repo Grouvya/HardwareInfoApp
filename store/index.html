@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Hardware Info — PC Specs</title>
+  <style>
+    :root {
+      --bg: #0B1220;
+      --bg2: #16122A;
+      --card: rgba(22, 27, 38, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #60CDFF;
+      --green: #34D399;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .lang-switch { display: flex; gap: 8px; }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: rgba(96, 205, 255, 0.18);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin-top: 26px; font-size: 17px; color: var(--accent); }
+    p, li { color: var(--muted); font-size: 15px; }
+    strong { color: var(--text); }
+    code { color: var(--accent); background: rgba(96, 205, 255, 0.1); padding: 2px 6px; border-radius: 4px; font-size: 13.5px; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 6px; margin-bottom: 22px; }
+    .badge {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hidden { display: none; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div>
+        <h1 id="page-title">Privacy Policy — Hardware Info — PC Specs</h1>
+        <div class="meta">Effective Date: December 6, 2026 &nbsp;•&nbsp; Version 2.2.0.0 &nbsp;•&nbsp; Publisher: Grouvya!</div>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+        <button id="btn-ka" class="lang-btn" onclick="setLang('ka')">ქართული</button>
+      </div>
+    </div>
+
+    <section id="sec-en">
+      <div class="badge">Zero Telemetry • 100% Local • Privacy Mode by Default</div>
+      <p><strong>Hardware Info — PC Specs does not collect, store on external servers, sell, or transmit any personal data, analytics, or hardware telemetry.</strong></p>
+
+      <h2>1. Strictly Local Hardware &amp; System Inspection</h2>
+      <p>Hardware Info reads local system and hardware details (CPU, GPU &amp; VRAM, RAM &amp; DIMMs, storage drives &amp; disk health, motherboard/BIOS/UEFI, TPM 2.0, Core Isolation/HVCI, HAGS, Game Mode, network adapters, displays, audio/USB/Bluetooth devices, running processes, startup apps, and Windows version) strictly locally on your Windows 11 PC using standard read-only Windows APIs. All information stays on your device.</p>
+
+      <h2>2. Privacy Mode (Enabled by Default)</h2>
+      <p><strong>Privacy Mode</strong> is enabled by default and automatically redacts potentially identifying local details (serial numbers, Processor ID, MAC addresses, IPv4/IPv6 addresses, gateways, DNS servers, startup paths, computer name, and Windows username) in the UI, copied text reports, and exported files until you explicitly toggle it off.</p>
+
+      <h2>3. Local Preferences</h2>
+      <p>Your UI preferences (language, Privacy Mode, Aero/Acrylic/Solid glass style, opacity, and accent color) are stored strictly locally in <code>%LocalAppData%\Grouvya\HardwareInfo\settings.ini</code> and never leave your device.</p>
+
+      <h2>4. User-Triggered Network Actions Only</h2>
+      <p>The app makes <strong>zero background network connections</strong>. Network activity occurs only when you explicitly click:</p>
+      <ul>
+        <li><strong>Test Ping (Network tab):</strong> Sends standard ICMP echo requests directly from your PC to public DNS resolvers (<code>1.1.1.1</code>, <code>8.8.8.8</code>, <code>9.9.9.9</code>) solely to measure round-trip latency in milliseconds. No personal data is transmitted.</li>
+        <li><strong>Support Link (Revolut.Me):</strong> Opens <code>https://www.revolut.me/grouvya</code> in your default browser. External websites are governed by their own privacy policies.</li>
+      </ul>
+
+      <h2>5. Local Exports, Clipboard &amp; Least Privilege</h2>
+      <ul>
+        <li><strong>Copy Report &amp; Export (PNG, HTML, JSON, TXT):</strong> Writes only to your local clipboard or the local file you choose via the Windows Save dialog.</li>
+        <li><strong>Least Privilege:</strong> Runs with standard user privileges (<code>asInvoker</code>) and never requests administrator elevation.</li>
+      </ul>
+
+      <h2>6. Children's Privacy &amp; Contact</h2>
+      <p>Hardware Info collects no personal information from anyone, including children under 13. For questions, contact <strong>Grouvya!</strong> via the support contact listed on the Microsoft Store product page.</p>
+    </section>
+
+    <section id="sec-ka" class="hidden">
+      <div class="badge">ნულოვანი ტელემეტრია • 100% ლოკალური • Privacy Mode ნაგულისხმევად</div>
+      <p><strong>Hardware Info — PC Specs არ აგროვებს, არ ინახავს გარე სერვერებზე, არ ყიდის და არ გადასცემს არანაირ პერსონალურ მონაცემს ან ტელემეტრიას.</strong></p>
+
+      <h2>1. მხოლოდ ლოკალური შემოწმება</h2>
+      <p>აპლიკაცია კითხულობს თქვენი Windows 11 კომპიუტერის მონაცემებს (CPU, GPU და VRAM, RAM, დისკები და ჯანმრთელობა, დედაპლატა/BIOS/UEFI, TPM 2.0, HVCI, HAGS, Game Mode, ქსელის ადაპტერები, ეკრანები, აუდიო/USB/Bluetooth მოწყობილობები, პროცესები და ავტოგაშვება) მხოლოდ ლოკალურად, სტანდარტული read-only Windows API-ებით. ყველა ინფორმაცია რჩება თქვენს კომპიუტერზე.</p>
+
+      <h2>2. კონფიდენციალურობის რეჟიმი (Privacy Mode)</h2>
+      <p><strong>Privacy Mode</strong> ჩართულია ნაგულისხმევად და ავტომატურად მალავს სენსიტიურ იდენტიფიკატორებს (სერიულ ნომრებს, Processor ID-ს, MAC/IP მისამართებს, Gateway/DNS-ს, ავტოგაშვების გზებს, კომპიუტერისა და მომხმარებლის სახელს) ინტერფეისში, დაკოპირებულ რეპორტსა და ექსპორტირებულ ფაილებში.</p>
+
+      <h2>3. ლოკალური პარამეტრები</h2>
+      <p>თქვენი პარამეტრები (ენა, Privacy Mode, Aero/Acrylic სტილი, გამჭვირვალობა და აქცენტის ფერი) ინახება მხოლოდ ლოკალურად ფაილში <code>%LocalAppData%\Grouvya\HardwareInfo\settings.ini</code>.</p>
+
+      <h2>4. მხოლოდ მომხმარებლის მიერ გაშვებული ქსელური მოქმედებები</h2>
+      <p>აპლიკაცია არ ახორციელებს ფონურ ქსელურ კავშირებს. ქსელური მოთხოვნა იგზავნება მხოლოდ მაშინ, როცა თავად დააჭერთ:</p>
+      <ul>
+        <li><strong>პინგის ტესტი (Test Ping):</strong> აგზავნის სტანდარტულ ICMP ping-ს საჯარო DNS სერვერებთან (<code>1.1.1.1</code>, <code>8.8.8.8</code>, <code>9.9.9.9</code>) მხოლოდ შეყოვნების (ms) გასაზომად.</li>
+        <li><strong>მხარდაჭერის ბმული (Revolut.Me):</strong> ხსნის <code>https://www.revolut.me/grouvya</code>-ს თქვენს ბრაუზერში.</li>
+      </ul>
+
+      <h2>5. ექსპორტი, ბუფერი და უსაფრთხოება</h2>
+      <ul>
+        <li><strong>კოპირება და ექსპორტი (PNG, HTML, JSON, TXT):</strong> წერს მხოლოდ თქვენს ლოკალურ ბუფერში ან არჩეულ ლოკალურ ფაილში.</li>
+        <li><strong>უსაფრთხოება:</strong> მუშაობს ჩვეულებრივი მომხმარებლის უფლებებით (<code>asInvoker</code>) ადმინისტრატორის მოთხოვნის გარეშე.</li>
+      </ul>
+
+      <h2>6. კონტაქტი</h2>
+      <p>კითხვების შემთხვევაში დაუკავშირდით <strong>Grouvya!</strong>-ს Microsoft Store-ის პროდუქტის გვერდზე მითითებული საკონტაქტო მონაცემებით.</p>
+    </section>
+
+    <footer>Hardware Info — PC Specs v2.2.0.0 &nbsp;•&nbsp; created with &lt;3 by Grouvya!</footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var isKa = (lang === 'ka');
+      document.getElementById('sec-en').className = isKa ? 'hidden' : '';
+      document.getElementById('sec-ka').className = isKa ? '' : 'hidden';
+      document.getElementById('btn-en').className = 'lang-btn' + (isKa ? '' : ' active');
+      document.getElementById('btn-ka').className = 'lang-btn' + (isKa ? ' active' : '');
+      document.getElementById('page-title').textContent = isKa
+        ? 'კონფიდენციალურობის პოლიტიკა — Hardware Info — PC Specs'
+        : 'Privacy Policy — Hardware Info — PC Specs';
+    }
+  </script>
+</body>
+</html>

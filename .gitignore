@@ -1,0 +1,28 @@
+# Generated binaries and packages
+*.exe
+*.dll
+*.pdb
+*.msix
+*.appx
+*.zip
+*.nupkg
+*.cer
+*.pfx
+*.p12
+*.snap
+*.pyc
+
+# Local build tools and packaging staging directories
+tools/
+msix/stage/
+store/stage/
+store/screenshots/
+__pycache__/
+parts/
+stage/
+prime/
+
+# Editor and build output
+.vs/
+bin/
+obj/

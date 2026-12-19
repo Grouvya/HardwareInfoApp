@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 "$SNAP/usr/share/hardware-info/hardware_info.py" "$@"
